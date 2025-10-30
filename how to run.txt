@@ -1,0 +1,22 @@
+conda create --name telco_customer_churn python=3.10 -y #only run if this evironment doesnt exist
+conda install -file requirements.txt 
+conda activate telco_customer_churn
+pip list #only if there a need to check the libraries 
+python test_models.py
+python train_model.py
+python app.py
+#only if the environment need to be removed 
+conda activate telco_customer_churn
+conda env remove --name telco_customer_churn
+
+
+folder structure
+-------------------------
+telco-customer-churn/
+├── train_model.py           # Your training script
+├── app.py                   # Flask app  
+├── Telco-Customer-Churn.csv # Dataset
+├── models/                  # EMPTY initially
+│   └── (will be filled by train_model.py)
+└── templates/
+    └── index.html

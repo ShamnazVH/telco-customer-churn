@@ -1,0 +1,71 @@
+# ============================================================================
+# CREATE LOADING SCRIPT EXAMPLE FOR FLASK APP
+# ============================================================================
+'''print("📝 Creating example loading script...")
+
+loading_script = """
+# Example script to load models in your Flask app
+import joblib
+import pandas as pd
+import numpy as np
+
+def load_churn_models():
+    \"\"\"Load all necessary components for churn prediction\"\"\"
+    try:
+        # Load the complete model package
+        model_package = joblib.load('models/complete_model_package.joblib')
+        
+        ensemble_model = model_package['ensemble_model']
+        scaler = model_package['scaler']
+        feature_columns = model_package['feature_columns']
+        
+        print("✓ Models loaded successfully")
+        return ensemble_model, scaler, feature_columns
+        
+    except Exception as e:
+        print(f"Error loading models: {e}")
+        return None, None, None
+
+def predict_churn(customer_data, model, scaler, feature_columns):
+    \"\"\"Make churn prediction for new customer data\"\"\"
+    try:
+        # Convert input data to DataFrame
+        input_df = pd.DataFrame([customer_data])
+        
+        # Ensure correct column order
+        input_df = input_df[feature_columns['all_features']]
+        
+        # Scale numerical features
+        numerical_cols = feature_columns['numerical_columns']
+        input_df[numerical_cols] = scaler.transform(input_df[numerical_cols])
+        
+        # Make prediction
+        prediction = model.predict(input_df)[0]
+        probability = model.predict_proba(input_df)[0][1]
+        
+        return {
+            'churn_prediction': 'Yes' if prediction == 1 else 'No',
+            'churn_probability': round(probability * 100, 2),
+            'confidence': 'High' if probability > 0.7 or probability < 0.3 else 'Medium'
+        }
+        
+    except Exception as e:
+        return {'error': str(e)}
+
+# Usage example in Flask:
+# from flask import Flask, request, jsonify
+# app = Flask(__name__)
+# 
+# # Load models once when app starts
+# ensemble_model, scaler, feature_columns = load_churn_models()
+# 
+# @app.route('/predict', methods=['POST'])
+# def predict():
+#     data = request.get_json()
+#     result = predict_churn(data, ensemble_model, scaler, feature_columns)
+#     return jsonify(result)
+"""
+
+with open('models/example_loading_script.py', 'w') as f:
+    f.write(loading_script)
+print("   ✓ Example loading script created")'''
